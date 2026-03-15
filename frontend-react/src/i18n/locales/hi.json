@@ -1,0 +1,55 @@
+{
+  "nav": {
+    "dashboard": "डैशबोर्ड",
+    "monitoring": "निगरानी",
+    "compliance": "अनुपालन",
+    "industries": "उद्योग",
+    "alerts": "अलर्ट",
+    "reports": "रिपोर्ट",
+    "edss": "ईडीएसएस कोपायलट",
+    "citizen": "नागरिक पोर्टल",
+    "admin": "प्रशासन"
+  },
+  "common": {
+    "home": "होम",
+    "lastUpdated": "अंतिम अपडेट",
+    "loading": "लोड हो रहा है",
+    "error": "डेटा लोड नहीं हो सका",
+    "runSimulation": "सिमुलेशन चलाएं",
+    "exportPdf": "पीडीएफ रिपोर्ट निर्यात करें"
+  },
+  "dashboard": {
+    "title": "लाइव पर्यावरण डैशबोर्ड",
+    "bhilaiAqi": "भिलाई AQI",
+    "activeAlerts": "सक्रिय अलर्ट",
+    "nonCompliant": "गैर-अनुपालक उद्योग",
+    "zonesMonitored": "निगरानी क्षेत्र"
+  },
+  "citizen": {
+    "air_story_headline": "आज आप {{count}} निष्क्रिय सिगरेट पी रहे हैं",
+    "reportPollution": "प्रदूषण की शिकायत करें",
+    "healthAdvice": "स्वास्थ्य सलाह"
+  },
+  "compliance": {
+    "cpcbSync": "CPCB सिंक",
+    "submitToCpcb": "CPCB को भेजें"
+  },
+  "alerts": {
+    "aqi_breach": "⚠️ {{zone}} में AQI {{value}} है — सुरक्षित सीमा का {{ratio}}× गुना",
+    "deliveryPanel": "अलर्ट डिलीवरी पैनल"
+  },
+  "footer": {
+    "nic": "CECB छत्तीसगढ़ के लिए NIC द्वारा डिज़ाइन और अनुरक्षित",
+    "accessibility": "सुगम्यता",
+    "privacy": "गोपनीयता",
+    "disclaimer": "अस्वीकरण",
+    "sitemap": "साइटमैप",
+    "contact": "संपर्क"
+  },
+  "units": {
+    "ugm3": "µg/m³",
+    "db": "dB",
+    "mgL": "mg/L",
+    "kmh": "किमी/घंटा"
+  }
+}

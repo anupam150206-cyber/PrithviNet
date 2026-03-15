@@ -1,0 +1,55 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "monitoring": "Monitoring",
+    "compliance": "Compliance",
+    "industries": "Industries",
+    "alerts": "Alerts",
+    "reports": "Reports",
+    "edss": "EDSS Copilot",
+    "citizen": "Citizen Portal",
+    "admin": "Admin"
+  },
+  "common": {
+    "home": "Home",
+    "lastUpdated": "Last updated",
+    "loading": "Loading",
+    "error": "Unable to load data",
+    "runSimulation": "Run Simulation",
+    "exportPdf": "Export as PDF Report"
+  },
+  "dashboard": {
+    "title": "Live Environmental Dashboard",
+    "bhilaiAqi": "Bhilai AQI",
+    "activeAlerts": "Active Alerts",
+    "nonCompliant": "Non-Compliant Industries",
+    "zonesMonitored": "Zones Monitored"
+  },
+  "citizen": {
+    "air_story_headline": "Today you are inhaling {{count}} passive cigarettes",
+    "reportPollution": "Report Pollution",
+    "healthAdvice": "Health Advice"
+  },
+  "compliance": {
+    "cpcbSync": "CPCB Sync",
+    "submitToCpcb": "Submit to CPCB"
+  },
+  "alerts": {
+    "aqi_breach": "⚠️ AQI in {{zone}} is {{value}} — {{ratio}}× the safe limit",
+    "deliveryPanel": "Alert Delivery Panel"
+  },
+  "footer": {
+    "nic": "Designed and maintained by NIC for CECB Chhattisgarh",
+    "accessibility": "Accessibility",
+    "privacy": "Privacy",
+    "disclaimer": "Disclaimer",
+    "sitemap": "Sitemap",
+    "contact": "Contact"
+  },
+  "units": {
+    "ugm3": "µg/m³",
+    "db": "dB",
+    "mgL": "mg/L",
+    "kmh": "km/h"
+  }
+}

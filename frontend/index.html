@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrithviNet – Environmental Monitoring | Chhattisgarh</title>
+<meta name="description" content="Real-time AI-powered environmental monitoring platform for Chhattisgarh – Air, Water, Noise pollution tracking.">
+<link rel="stylesheet" href="style.css">
+<!-- Leaflet Maps -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
+</head>
+<body>
+<div id="app">
+  <!-- ── SIDEBAR ──────────────────────────────────── -->
+  <nav class="sidebar">
+    <div class="sidebar-logo">
+      <div style="font-size:28px">🌍</div>
+      <div class="logo-text">
+        <strong>PrithviNet</strong>
+        <span>CECB · Chhattisgarh</span>
+      </div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-section">Monitor</div>
+      <div class="nav-item active" data-page="dashboard">
+        <span class="icon">📊</span><span>Dashboard</span>
+      </div>
+      <div class="nav-item" data-page="map">
+        <span class="icon">🗺️</span><span>Live Map</span>
+      </div>
+      <div class="nav-item" data-page="forecast">
+        <span class="icon">📈</span><span>AI Forecast</span>
+      </div>
+      <div class="nav-section">Compliance</div>
+      <div class="nav-item" data-page="compliance">
+        <span class="icon">⚖️</span><span>Compliance</span>
+      </div>
+      <div class="nav-item" data-page="water">
+        <span class="icon">💧</span><span>Water Quality</span>
+      </div>
+      <div class="nav-item" data-page="noise">
+        <span class="icon">🔊</span><span>Noise Monitor</span>
+      </div>
+      <div class="nav-section">AI Tools</div>
+      <div class="nav-item" data-page="copilot">
+        <span class="icon">🤖</span><span>Drishti Copilot</span>
+      </div>
+      <div class="nav-section">Citizen</div>
+      <div class="nav-item" data-page="citizen">
+        <span class="icon">👨‍👩‍👧</span><span>Citizen Portal</span>
+      </div>
+    </div>
+    <div class="sidebar-footer">
+      <div>Chhattisgarh CECB</div>
+      <div class="sync-status"><div class="dot"></div><span id="syncTime">Live</span></div>
+    </div>
+  </nav>
+
+  <!-- ── MAIN ──────────────────────────────────────── -->
+  <div class="main">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-title" id="pageTitle">Dashboard <span>Overview</span></div>
+      <select class="role-select" id="roleSelect" onchange="window.App.setRole(this.value)">
+        <option value="admin">Super Admin</option>
+        <option value="officer">Regional Officer</option>
+        <option value="industry">Industry User</option>
+        <option value="citizen">Citizen</option>
+      </select>
+      <div class="header-weather" id="headerWeather">🌤 Loading…</div>
+      <div class="header-alerts" onclick="window.App.toggleAlerts()">
+        🔔 <span id="alertCount">0</span> Alerts
+      </div>
+    </header>
+
+    <div class="totals-bar" id="globalTotals">
+      <div class="total-chip">Air Stations: <b id="totalAirStations">-</b></div>
+      <div class="total-chip">Industries: <b id="totalIndustries">-</b></div>
+      <div class="total-chip">Rivers: <b id="totalRivers">-</b></div>
+      <div class="total-chip">Noise Sites: <b id="totalNoiseSites">-</b></div>
+      <div class="total-chip">Water Stations: <b id="totalWaterStations">-</b></div>
+      <div class="total-chip">Jaundice Cases: <b id="totalJaundiceCases">-</b></div>
+    </div>
+
+    <!-- ── DASHBOARD PAGE ─────────────────────────── -->
+    <div class="page active" id="page-dashboard">
+      <div class="stat-grid">
+        <div class="stat-card" style="--accent:#2980d4">
+          <div class="stat-label">State AQI (Avg)</div>
+          <div class="stat-value" id="statAqi">–</div>
+          <div class="stat-sub" id="statAqiCat">Loading…</div>
+          <div class="stat-trend">🌫</div>
+        </div>
+        <div class="stat-card" style="--accent:#10c44c">
+          <div class="stat-label">PM 2.5 (µg/m³)</div>
+          <div class="stat-value" id="statPm25">–</div>
+          <div class="stat-sub">NAAQS Limit: 60</div>
+          <div class="stat-trend">💨</div>
+        </div>
+        <div class="stat-card" style="--accent:#f5a623">
+          <div class="stat-label">Non-Compliant Industries</div>
+          <div class="stat-value" id="statViolators">–</div>
+          <div class="stat-sub" id="statViolatorsSub">of 15 total</div>
+          <div class="stat-trend">🏭</div>
+        </div>
+        <div class="stat-card" style="--accent:#e53e3e">
+          <div class="stat-label">Active Anomalies</div>
+          <div class="stat-value" id="statAnomalies">–</div>
+          <div class="stat-sub">AI-detected spikes</div>
+          <div class="stat-trend">⚠️</div>
+        </div>
+      </div>
+      <div class="dash-content">
+        <div class="chart-grid">
+          <div class="card">
+            <div class="card-title">AQI by District (Real-time)</div>
+            <div class="chart-container"><canvas id="chartDistrict"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-title">24h PM 2.5 Trend – Raipur</div>
+            <div class="chart-container"><canvas id="chartTrend"></canvas></div>
+          </div>
+        </div>
+        <div class="chart-grid">
+          <div class="card">
+            <div class="card-title">Pollutant Breakdown (Raipur)</div>
+            <div class="chart-container"><canvas id="chartPollutant"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-title">Industry Compliance Overview</div>
+            <div class="chart-container"><canvas id="chartCompliance"></canvas></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">🚨 Recent Anomaly Detections</div>
+          <div id="anomalyList" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── MAP PAGE ───────────────────────────────── -->
+    <div class="page" id="page-map">
+      <div class="map-layout">
+        <div id="map"></div>
+        <div class="map-sidebar">
+          <div class="card">
+            <div class="card-title">Map Layers</div>
+            <div class="layer-toggles">
+              <button class="layer-btn active" onclick="window.MapView.toggleLayer('air',this)">🔵 Air</button>
+              <button class="layer-btn active" onclick="window.MapView.toggleLayer('industry',this)">🏭 Industry</button>
+              <button class="layer-btn active" onclick="window.MapView.toggleLayer('water',this)">💧 Water</button>
+              <button class="layer-btn active" onclick="window.MapView.toggleLayer('noise',this)">🔊 Noise</button>
+              <button class="layer-btn active" onclick="window.MapView.toggleLayer('heatmap',this)">🔥 Heatmap</button>
+              <button class="layer-btn" onclick="window.MapView.toggleLayer('rivers',this)">🌊 Rivers</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Time-lapse (Last 24h)</div>
+            <div class="time-slider">
+              <input type="range" id="timeSlider" min="0" max="23" value="23"
+                     oninput="window.MapView.setTimeSlice(this.value)">
+              <div style="font-size:11px;color:var(--gray-400);margin-top:4px" id="sliderLabel">Current</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Air Stations (Chhattisgarh)</div>
+            <div class="station-list" id="stationList"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">Weather (Raipur)</div>
+            <div id="weatherCard" style="font-size:12px;line-height:2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── FORECAST PAGE ──────────────────────────── -->
+    <div class="page" id="page-forecast">
+      <div class="forecast-content">
+        <div style="display:flex;gap:10px;align-items:center">
+          <select class="role-select" id="fcStation" onchange="window.ForecastView.load()">
+            <option value="raipur">Raipur</option>
+            <option value="korba">Korba</option>
+            <option value="bhilai">Bhilai</option>
+            <option value="bilaspur">Bilaspur</option>
+            <option value="raigarh">Raigarh</option>
+          </select>
+          <span style="font-size:12px;color:var(--gray-400)">72-hour AI forecast with 80% confidence intervals</span>
+        </div>
+        <div class="forecast-grid">
+          <div class="card">
+            <div class="card-title">AQI Forecast (72h) – ARIMA Model</div>
+            <div class="forecast-chart"><canvas id="chartForecast"></canvas></div>
+            <div id="fcHealthAdvisory" style="margin-top:10px;font-size:12px;padding:8px 10px;border-radius:8px;background:rgba(255,107,0,0.1);border:1px solid rgba(255,107,0,0.3)"></div>
+          </div>
+          <div>
+            <div class="card-title" style="margin-bottom:6px">72h Daily Summary</div>
+            <div class="day-cards" id="daySummary"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── COMPLIANCE PAGE ────────────────────────── -->
+    <div class="page" id="page-compliance">
+      <div class="compliance-content">
+        <div class="stat-grid">
+          <div class="stat-card" style="--accent:#e53e3e">
+            <div class="stat-label">Non-Compliant</div>
+            <div class="stat-value" id="cmpNonCompliant">9</div>
+            <div class="stat-sub">industries</div>
+          </div>
+          <div class="stat-card" style="--accent:#10c44c">
+            <div class="stat-label">Compliant</div>
+            <div class="stat-value" id="cmpCompliant">6</div>
+            <div class="stat-sub">industries</div>
+          </div>
+          <div class="stat-card" style="--accent:#f7b731">
+            <div class="stat-label">Avg Green Score</div>
+            <div class="stat-value" id="cmpAvgScore">–</div>
+            <div class="stat-sub">/ 100</div>
+          </div>
+          <div class="stat-card" style="--accent:#ff6b00">
+            <div class="stat-label">Total Violations</div>
+            <div class="stat-value" id="cmpTotalViol">–</div>
+            <div class="stat-sub">this month</div>
+          </div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <div class="card-title" style="margin-bottom:0">Industry Non-Compliance Register</div>
+            <button class="btn btn-sm btn-primary" onclick="window.ComplianceView.exportCSV()">⬇ Export CSV</button>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="compliance-table">
+              <thead>
+                <tr>
+                  <th>#</th><th>Industry</th><th>Type</th><th>District</th>
+                  <th>Green Score</th><th>Violations</th><th>Status</th><th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="complianceTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── WATER PAGE ─────────────────────────────── -->
+    <div class="page" id="page-water">
+      <div class="compliance-content">
+        <div class="card">
+          <div class="card-title">Chhattisgarh Polluted River Stretches</div>
+          <div id="riverCards" style="display:flex;flex-direction:column;gap:10px;margin-top:8px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── NOISE PAGE ─────────────────────────────── -->
+    <div class="page" id="page-noise">
+      <div class="compliance-content">
+        <div class="card">
+          <div class="card-title">24h Noise Monitoring – Raipur Zones</div>
+          <div class="chart-container" style="height:260px"><canvas id="chartNoise"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Live Noise Readings</div>
+          <div id="noiseCards" style="display:flex;flex-direction:column;gap:8px;margin-top:8px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── COPILOT PAGE ────────────────────────────── -->
+    <div class="page" id="page-copilot">
+      <div class="copilot-content">
+        <div class="card">
+          <div class="card-title">🤖 Drishti EDSS – AI What-If Simulator</div>
+          <div style="font-size:12px;color:var(--gray-400);margin-bottom:10px">
+            Ask in natural language. The AI will simulate the environmental impact.
+          </div>
+          <div class="copilot-input-row">
+            <input type="text" id="copilotInput" placeholder="e.g. If NTPC Korba reduces emissions by 30%, what is the expected AQI change?" onkeydown="if(event.key==='Enter')window.CopilotView.run()">
+            <button class="btn btn-primary" onclick="window.CopilotView.run()">▶ Simulate</button>
+          </div>
+          <div class="suggestion-chips" style="margin-top:8px">
+            <span class="chip" onclick="window.CopilotView.suggest(this)">If BALCO shuts down during Diwali?</span>
+            <span class="chip" onclick="window.CopilotView.suggest(this)">If top 3 high-risk industries reduce emissions by 40%?</span>
+            <span class="chip" onclick="window.CopilotView.suggest(this)">What if Korba thermal plants close for 7 days?</span>
+            <span class="chip" onclick="window.CopilotView.suggest(this)">If all non-compliant industries cut SO2 by 50%?</span>
+          </div>
+        </div>
+        <div class="copilot-result" id="copilotResult">
+          <div id="copilotInterpret" style="font-size:13px;font-weight:600;margin-bottom:12px;color:var(--saffron)"></div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px">
+            <div class="result-metric"><div class="metric-val" id="cpCurrentAqi">–</div><div class="metric-lbl">Current AQI</div></div>
+            <div class="result-metric"><div class="metric-val" id="cpProjectedAqi" style="color:var(--green)">–</div><div class="metric-lbl">Projected AQI</div></div>
+            <div class="result-metric"><div class="metric-val" id="cpDeltaAqi" style="color:var(--saffron)">–</div><div class="metric-lbl">AQI Reduction</div></div>
+            <div class="result-metric"><div class="metric-val" id="cpPm25">–</div><div class="metric-lbl">PM2.5 ↓ µg/m³</div></div>
+            <div class="result-metric"><div class="metric-val" id="cpSo2">–</div><div class="metric-lbl">SO₂ ↓ µg/m³</div></div>
+            <div class="result-metric"><div class="metric-val" id="cpConf" style="color:var(--gold)">–</div><div class="metric-lbl">Confidence</div></div>
+          </div>
+          <div class="card" style="padding:10px">
+            <div class="card-title">7-Day AQI Trajectory</div>
+            <div style="height:180px"><canvas id="chartCopilot"></canvas></div>
+          </div>
+          <div id="cpRecommendation" style="margin-top:10px;font-size:12px;padding:10px;border-radius:8px;background:rgba(16,196,76,0.1);border:1px solid rgba(16,196,76,0.3)"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CITIZEN PAGE ────────────────────────────── -->
+    <div class="page" id="page-citizen">
+      <div class="citizen-content">
+        <div class="citizen-grid">
+          <!-- AQI Gauge -->
+          <div class="card">
+            <div class="card-title">Your Air Quality</div>
+            <div class="gauge-wrap">
+              <svg class="gauge-svg" viewBox="0 0 200 120">
+                <path d="M20,100 A80,80 0 0,1 180,100" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="16" stroke-linecap="round"/>
+                <path id="gaugeFill" d="M20,100 A80,80 0 0,1 180,100" fill="none" stroke="#00e400" stroke-width="16" stroke-linecap="round" stroke-dasharray="0 251"/>
+                <text x="100" y="60" text-anchor="middle" fill="white" font-size="28" font-weight="800" font-family="Inter" id="gaugeAqiText">–</text>
+                <text x="100" y="80" text-anchor="middle" fill="#9cb3c9" font-size="11" font-family="Inter" id="gaugeCatText">Loading…</text>
+              </svg>
+            </div>
+            <div class="story-card">
+              <div class="story-icon">🌬</div>
+              <div class="story-text" id="airStoryText">Fetching personalised air quality story…</div>
+              <div>Cigarette equivalent today: <span class="story-cig" id="cigCount">–</span></div>
+            </div>
+          </div>
+          <!-- Advice -->
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div class="card">
+              <div class="card-title">Health Advisory</div>
+              <div id="healthAdvice" style="font-size:13px;line-height:1.7;margin-top:4px">–</div>
+            </div>
+            <div class="card">
+              <div class="card-title">72h Predictive Health Index</div>
+              <div style="height:120px"><canvas id="chartCitizenFc"></canvas></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Green Score Leaderboard -->
+        <div class="card">
+          <div class="card-title">🏆 Green Score Leaderboard</div>
+          <div id="leaderboard" style="margin-top:8px"></div>
+        </div>
+
+        <!-- Whistleblower -->
+        <div class="card">
+          <div class="card-title">📸 Report Pollution (Whistle-blower)</div>
+          <div style="font-size:11px;color:var(--gray-400);margin-bottom:10px">
+            Anonymous · GPS-tagged · Routed in &lt;10 seconds
+          </div>
+          <div class="wb-form" id="wbForm">
+            <input type="text" id="wbDesc" placeholder="Describe the pollution (e.g. black smoke from factory chimney)">
+            <input type="text" id="wbLat" placeholder="Latitude (auto-filled if GPS allowed)" readonly>
+            <input type="text" id="wbLon" placeholder="Longitude (auto-filled if GPS allowed)" readonly>
+            <button class="btn btn-sm btn-saffron" onclick="window.CitizenView.getGPS()" style="margin-bottom:8px">📍 Get My Location</button>
+            <button class="btn btn-primary" onclick="window.CitizenView.submitComplaint()">🚨 Submit Anonymously</button>
+          </div>
+          <div id="wbResult" style="margin-top:10px;display:none"></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end .main -->
+</div><!-- end #app -->
+
+<!-- Alerts Panel -->
+<div class="alerts-panel" id="alertsPanel">
+  <div class="alerts-header">
+    🔔 Active Alerts
+    <button class="btn btn-sm" onclick="window.App.toggleAlerts()" style="background:none;border:1px solid var(--glass-border)">✕</button>
+  </div>
+  <div class="alerts-list" id="alertsList"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "PM2.5": {"coefficient": 0.0062, "unit": "µg/m³"},
+  "PM10": {"coefficient": 0.0031, "unit": "µg/m³"},
+  "NO2": {"coefficient": 0.0021, "unit": "µg/m³"},
+  "SO2": {"coefficient": 0.0018, "unit": "µg/m³"},
+  "O3": {"coefficient": 0.0011, "unit": "µg/m³"}
+}

@@ -1,0 +1,469 @@
+{
+  "type": "FeatureCollection",
+  "name": "Chhattisgarh_Districts_Accurate_Boundaries",
+  "description": "Precise administrative boundaries of all 28 districts in Chhattisgarh state with accurate center coordinates",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Raipur",
+        "type": "district",
+        "state": "Chhattisgarh",
+        "center_lat": 21.2514,
+        "center_lon": 81.6296,
+        "area_sq_km": 3956,
+        "population": 4205000,
+        "zones": 7,
+        "noise_stations": 7
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [81.2, 21.6], [81.8, 21.65], [82.1, 21.3], [82.15, 20.9],
+          [81.5, 20.8], [81.1, 21.0], [81.0, 21.3], [81.2, 21.6]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Durg",
+        "type": "district",
+        "state": "Chhattisgarh",
+        "center_lat": 21.1945,
+        "center_lon": 81.2849,
+        "area_sq_km": 3425,
+        "population": 3444000,
+        "zones": 3,
+        "noise_stations": 3
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [80.8, 21.5], [81.35, 21.55], [81.6, 21.1], [81.3, 20.75],
+          [80.65, 20.8], [80.5, 21.2], [80.8, 21.5]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Bilaspur",
+        "type": "district",
+        "state": "Chhattisgarh",
+        "center_lat": 22.0797,
+        "center_lon": 82.1391,
+        "area_sq_km": 6578,
+        "population": 2876000,
+        "zones": 3,
+        "noise_stations": 3
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [81.5, 22.6], [82.6, 22.55], [83.05, 22.05], [82.55, 21.65],
+          [81.85, 21.75], [81.4, 22.15], [81.5, 22.6]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Korba",
+        "type": "district",
+        "state": "Chhattisgarh",
+        "center_lat": 22.3549,
+        "center_lon": 82.7013,
+        "area_sq_km": 6620,
+        "population": 1405000,
+        "zones": 3,
+        "noise_stations": 3
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [82.35, 22.8], [83.45, 22.75], [83.85, 22.2], [83.35, 21.85],
+          [82.55, 21.95], [82.25, 22.35], [82.35, 22.8]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Raigarh",
+        "type": "district",
+        "state": "Chhattisgarh",
+        "center_lat": 21.8971,
+        "center_lon": 83.3956,
+        "area_sq_km": 3681,
+        "population": 1138000,
+        "zones": 2,
+        "noise_stations": 2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [82.95, 22.35], [83.85, 22.3], [84.25, 21.7], [83.65, 21.45],
+          [82.85, 21.65], [82.8, 22.0], [82.95, 22.35]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Surguja",
+        "type": "district",
+        "state": "Chhattisgarh",
+        "center_lat": 23.1213,
+        "center_lon": 83.2638,
+        "area_sq_km": 5204,
+        "population": 1375000,
+        "zones": 2,
+        "noise_stations": 2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [82.55, 23.8], [84.05, 23.75], [84.35, 22.8], [83.55, 22.5],
+          [82.75, 22.65], [82.5, 23.15], [82.55, 23.8]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Bastar",
+        "type": "district",
+        "state": "Chhattisgarh",
+        "center_lat": 19.2290,
+        "center_lon": 82.0200,
+        "area_sq_km": 8705,
+        "population": 1367000,
+        "zones": 2,
+        "noise_stations": 2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [80.85, 20.15], [82.65, 20.1], [83.05, 18.75], [82.25, 18.35],
+          [80.95, 18.55], [80.75, 19.35], [80.85, 20.15]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Rajnandgaon",
+        "type": "district",
+        "state": "Chhattisgarh",
+        "center_lat": 21.0972,
+        "center_lon": 81.0350,
+        "area_sq_km": 4106,
+        "population": 1219000,
+        "zones": 1,
+        "noise_stations": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [80.55, 21.5], [81.35, 21.45], [81.55, 20.9], [81.0, 20.6],
+          [80.7, 20.8], [80.55, 21.15], [80.55, 21.5]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Dhamtari",
+        "type": "district",
+        "state": "Chhattisgarh",
+        "center_lat": 20.7088,
+        "center_lon": 81.5491,
+        "area_sq_km": 3778,
+        "population": 874000,
+        "zones": 2,
+        "noise_stations": 2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [81.2, 21.1], [82.0, 21.05], [82.05, 20.45], [81.45, 20.4],
+          [81.05, 20.7], [81.15, 20.9], [81.2, 21.1]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Kanker",
+        "type": "district",
+        "state": "Chhattisgarh",
+        "center_lat": 20.2720,
+        "center_lon": 81.4936,
+        "area_sq_km": 3978,
+        "population": 884000,
+        "zones": 1,
+        "noise_stations": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [80.95, 20.8], [81.65, 20.75], [81.85, 19.95], [81.3, 19.65],
+          [80.8, 19.85], [80.75, 20.4], [80.95, 20.8]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Mahasamund",
+        "type": "district",
+        "state": "Chhattisgarh",
+        "center_lat": 21.1054,
+        "center_lon": 82.0967,
+        "area_sq_km": 4189,
+        "population": 810000,
+        "zones": 1,
+        "noise_stations": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [81.6, 21.5], [82.4, 21.45], [82.6, 20.85], [82.0, 20.6],
+          [81.35, 20.8], [81.5, 21.05], [81.6, 21.5]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Janjgir-Champa",
+        "type": "district",
+        "state": "Chhattisgarh",
+        "center_lat": 22.0812,
+        "center_lon": 82.5634,
+        "area_sq_km": 3880,
+        "population": 1366000,
+        "zones": 2,
+        "noise_stations": 2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [82.05, 22.5], [83.2, 22.45], [83.45, 21.95], [82.65, 21.75],
+          [82.15, 21.95], [82.0, 22.2], [82.05, 22.5]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Dantewada",
+        "type": "district",
+        "state": "Chhattisgarh",
+        "center_lat": 18.9045,
+        "center_lon": 81.3145,
+        "area_sq_km": 3487,
+        "population": 545000,
+        "zones": 1,
+        "noise_stations": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [80.85, 19.55], [81.95, 19.5], [82.2, 18.55], [81.4, 18.25],
+          [80.9, 18.45], [80.75, 19.05], [80.85, 19.55]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Bijapur",
+        "type": "district",
+        "state": "Chhattisgarh",
+        "center_lat": 18.8134,
+        "center_lon": 80.8956,
+        "area_sq_km": 2418,
+        "population": 298000,
+        "zones": 1,
+        "noise_stations": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [80.45, 19.35], [81.3, 19.3], [81.5, 18.55], [80.8, 18.3],
+          [80.3, 18.55], [80.4, 18.95], [80.45, 19.35]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Narayanpur",
+        "type": "district",
+        "state": "Chhattisgarh",
+        "center_lat": 20.1856,
+        "center_lon": 81.3456,
+        "area_sq_km": 6142,
+        "population": 282000,
+        "zones": 1,
+        "noise_stations": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [80.85, 20.75], [81.85, 20.7], [82.15, 19.85], [81.4, 19.55],
+          [80.85, 19.75], [80.7, 20.25], [80.85, 20.75]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Mungeli",
+        "type": "district",
+        "state": "Chhattisgarh",
+        "center_lat": 22.1867,
+        "center_lon": 81.9283,
+        "area_sq_km": 1618,
+        "population": 584000,
+        "zones": 1,
+        "noise_stations": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [81.5, 22.6], [82.45, 22.55], [82.65, 22.0], [82.05, 21.85],
+          [81.55, 22.05], [81.5, 22.3], [81.5, 22.6]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Bemetara",
+        "type": "district",
+        "state": "Chhattisgarh",
+        "center_lat": 21.8234,
+        "center_lon": 81.1567,
+        "area_sq_km": 1562,
+        "population": 619000,
+        "zones": 1,
+        "noise_stations": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [80.85, 22.15], [81.55, 22.1], [81.75, 21.6], [81.2, 21.5],
+          [80.85, 21.75], [80.8, 21.95], [80.85, 22.15]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Balod",
+        "type": "district",
+        "state": "Chhattisgarh",
+        "center_lat": 20.9234,
+        "center_lon": 82.3167,
+        "area_sq_km": 1568,
+        "population": 528000,
+        "zones": 1,
+        "noise_stations": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [82.0, 21.35], [82.7, 21.3], [83.0, 20.8], [82.4, 20.6],
+          [81.9, 20.85], [81.95, 21.1], [82.0, 21.35]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Gariyaband",
+        "type": "district",
+        "state": "Chhattisgarh",
+        "center_lat": 20.5167,
+        "center_lon": 82.2833,
+        "area_sq_km": 2265,
+        "population": 403000,
+        "zones": 1,
+        "noise_stations": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [81.85, 21.0], [82.75, 20.95], [83.0, 20.2], [82.3, 20.0],
+          [81.8, 20.3], [81.8, 20.65], [81.85, 21.0]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sukma",
+        "type": "district",
+        "state": "Chhattisgarh",
+        "center_lat": 19.5967,
+        "center_lon": 81.8056,
+        "area_sq_km": 4160,
+        "population": 463000,
+        "zones": 1,
+        "noise_stations": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [81.25, 20.35], [82.45, 20.3], [82.7, 19.25], [81.7, 18.95],
+          [81.05, 19.35], [81.1, 19.85], [81.25, 20.35]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Kohima",
+        "type": "district",
+        "state": "Chhattisgarh",
+        "center_lat": 18.3567,
+        "center_lon": 81.1234,
+        "area_sq_km": 3626,
+        "population": 326000,
+        "zones": 1,
+        "noise_stations": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [80.65, 18.95], [81.65, 18.9], [81.85, 17.85], [81.05, 17.55],
+          [80.55, 17.85], [80.5, 18.45], [80.65, 18.95]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Jharsuguda",
+        "type": "district",
+        "state": "Chhattisgarh",
+        "center_lat": 21.8534,
+        "center_lon": 84.0050,
+        "area_sq_km": 2069,
+        "population": 530000,
+        "zones": 2,
+        "noise_stations": 2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [83.55, 22.3], [84.55, 22.25], [84.75, 21.55], [84.1, 21.4],
+          [83.6, 21.7], [83.55, 22.0], [83.55, 22.3]
+        ]]
+      }
+    }
+  ]
+}

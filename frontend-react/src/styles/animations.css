@@ -1,0 +1,184 @@
+@keyframes livePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.4); }
+}
+
+.live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #00E676;
+  animation: livePulse 1.8s ease-in-out infinite;
+}
+
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.stat-value {
+  animation: countUp 0.4s ease-out both;
+}
+
+@keyframes cardEntrance {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.gov-card,
+.stat-card {
+  animation: cardEntrance 0.35s ease-out both;
+}
+
+.cards-grid .stat-card:nth-child(1) { animation-delay: 0.05s; }
+.cards-grid .stat-card:nth-child(2) { animation-delay: 0.10s; }
+.cards-grid .stat-card:nth-child(3) { animation-delay: 0.15s; }
+.cards-grid .stat-card:nth-child(4) { animation-delay: 0.20s; }
+.cards-grid .stat-card:nth-child(5) { animation-delay: 0.25s; }
+.cards-grid .stat-card:nth-child(6) { animation-delay: 0.30s; }
+
+@keyframes dataFlash {
+  0% { background: rgba(0, 230, 118, 0); }
+  30% { background: rgba(0, 230, 118, 0.18); }
+  100% { background: rgba(0, 230, 118, 0); }
+}
+
+.data-updated {
+  animation: dataFlash 1.2s ease-out;
+  border-radius: 4px;
+}
+
+@keyframes alertPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.5); }
+  50% { box-shadow: 0 0 0 8px rgba(255, 59, 48, 0); }
+}
+
+.alert-card-critical {
+  animation: alertPulse 2s ease-in-out infinite;
+}
+
+@keyframes anomalyBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+.anomaly-badge {
+  animation: anomalyBlink 1s step-end infinite;
+}
+
+@keyframes rotateSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.refresh-spinning svg {
+  animation: rotateSpin 0.6s linear;
+}
+
+.nav-item::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%) scaleY(0);
+  width: 3px;
+  height: 60%;
+  background: var(--gov-saffron);
+  transition: transform 0.15s;
+  border-radius: 0 2px 2px 0;
+}
+
+.nav-item:hover::after,
+.nav-item.active::after {
+  transform: translateY(-50%) scaleY(1);
+}
+
+@keyframes rowUpdate {
+  from { background: rgba(46, 134, 193, 0.25); }
+  to { background: transparent; }
+}
+
+.row-updated {
+  animation: rowUpdate 1.5s ease-out;
+}
+
+@keyframes badgeBounce {
+  0%, 100% { transform: scale(1); }
+  30% { transform: scale(1.4); }
+  60% { transform: scale(0.9); }
+}
+
+.badge-new {
+  animation: badgeBounce 0.5s ease-out;
+}
+
+@keyframes gaugeFill {
+  from { stroke-dashoffset: 283; }
+  to { stroke-dashoffset: var(--gauge-offset); }
+}
+
+.gauge-arc {
+  stroke-dasharray: 283;
+  animation: gaugeFill 1.2s ease-out both;
+  animation-delay: 0.3s;
+}
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateX(8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.page-enter {
+  animation: pageIn 0.25s ease-out;
+}
+
+@keyframes markerDrop {
+  0% { opacity: 0; transform: translateY(-20px) scale(0.8); }
+  70% { transform: translateY(3px) scale(1.05); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.map-marker-new {
+  animation: markerDrop 0.4s ease-out both;
+}
+
+@keyframes lineDraw {
+  from { stroke-dashoffset: 1000; }
+  to { stroke-dashoffset: 0; }
+}
+
+.forecast-line {
+  stroke-dasharray: 1000;
+  animation: lineDraw 1.5s ease-out both;
+}
+
+@keyframes landingReveal {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.landing-reveal {
+  animation: landingReveal 0.55s ease-out both;
+}
+
+.landing-reveal.delay-1 {
+  animation-delay: 0.12s;
+}
+
+.landing-reveal.delay-2 {
+  animation-delay: 0.2s;
+}
+
+.landing-reveal.delay-3 {
+  animation-delay: 0.28s;
+}
+
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.emblem-ring {
+  animation: slowSpin 14s linear infinite;
+}

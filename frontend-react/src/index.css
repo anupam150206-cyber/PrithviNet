@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', 'Noto Sans', Segoe UI, system-ui, sans-serif;
+  background: var(--surface-1);
+  color: var(--text-primary);
+}
+
+.glass {
+  background: rgba(22, 27, 34, 0.78);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  @apply rounded-2xl shadow-glass;
+}
+
+.neon-ring {
+  box-shadow: 0 0 0 1px rgba(88, 101, 242, 0.38), 0 0 20px rgba(88, 101, 242, 0.16);
+}
+
+.kpi-positive {
+  color: var(--success);
+}
+
+.kpi-warning {
+  color: var(--warning);
+}
+
+.kpi-danger {
+  color: var(--danger);
+}
+
+.chart-glow {
+  filter: drop-shadow(0 0 8px rgba(88, 101, 242, 0.48));
+}
+
+.scroll-slim::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scroll-slim::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+}
+
+/* ── Leaflet Map Fixes ──────────────────────────────────────────────────── */
+.map-container {
+  height: 70vh !important;
+  width: 100% !important;
+  position: relative;
+  z-index: 0;
+}
+
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  background: #0d1117;
+  font-family: inherit;
+}
+
+/* Fix marker icon z-index issues with popups */
+.leaflet-pane {
+  z-index: 4 !important;
+}
+
+.leaflet-top,
+.leaflet-bottom {
+  z-index: 5 !important;
+}
+
+/* Fix for Leaflet default marker icons (broken in Vite builds) */
+.leaflet-default-icon-path {
+  background-image: url('leaflet/dist/images/marker-icon.png');
+}
+
+/* ── Anomaly Badge Pulse ─────────────────────────────────────────────────── */
+@keyframes anomaly-blink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.35; transform: scale(1.6); }
+}
+
+.anomaly-badge-pulse {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #FF3366;
+  border: 2px solid #fff;
+  animation: anomaly-blink 1.2s ease-in-out infinite;
+  box-shadow: 0 0 8px 2px rgba(255, 51, 102, 0.6);
+}
+
+/* ── Live Connection Dot ─────────────────────────────────────────────────── */
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.6; transform: scale(1.4); }
+}
+
+.live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1D9E75;
+  animation: live-pulse 2s ease-in-out infinite;
+  box-shadow: 0 0 6px 1px rgba(29, 158, 117, 0.7);
+  flex-shrink: 0;
+}
+
+/* ── Segment Cards Styles ────────────────────────────────────────────────── */
+.segment-card {
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.segment-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.air-quality-card {
+  background: linear-gradient(135deg, #f0f7ff 0%, #e8f4ff 100%);
+  border: 1px solid #b8d9f0;
+}
+
+.water-quality-card {
+  background: linear-gradient(135deg, #e8f8f5 0%, #d0f0eb 100%);
+  border: 1px solid #7dd3c0;
+}
+
+.noise-card {
+  background: linear-gradient(135deg, #fff5e6 0%, #ffe6d5 100%);
+  border: 1px solid #f0a874;
+}
+
+.segment-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-weight: 600;
+  color: #0D3B7A;
+}
+
+.segment-card-metric {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.segment-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  font-size: 11px;
+  color: #5f7492;
+}
+
+/* ── Spin Animation ──────────────────────────────────────────────────────── */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

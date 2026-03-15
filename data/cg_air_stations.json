@@ -1,0 +1,50 @@
+[
+  {"id": "cg_raipur_adarsh", "name": "Adarsh Nagar, Raipur", "district": "Raipur", "lat": 21.2514, "lon": 81.6296, "waqi_feed": "raipur", "type": "CAAQMS", "base_aqi": 95, "base_pm25": 55},
+  {"id": "cg_raipur_nit", "name": "NIT Campus, Raipur", "district": "Raipur", "lat": 21.2541, "lon": 81.5975, "waqi_feed": "A375046", "type": "CAAQMS", "base_aqi": 78, "base_pm25": 42},
+  {"id": "cg_raipur_siltara", "name": "Siltara Industrial, Raipur", "district": "Raipur", "lat": 21.3502, "lon": 81.7890, "waqi_feed": "siltara", "type": "CAAQMS", "base_aqi": 142, "base_pm25": 89},
+  {"id": "cg_raipur_railway", "name": "Railway Station, Raipur", "district": "Raipur", "lat": 21.2436, "lon": 81.6145, "waqi_feed": "raipur-rail", "type": "Manual", "base_aqi": 108, "base_pm25": 68},
+  {"id": "cg_raipur_junwani", "name": "Junwani, Raipur", "district": "Raipur", "lat": 21.1823, "lon": 81.7234, "waqi_feed": "raipur-junwani", "type": "Manual", "base_aqi": 85, "base_pm25": 48},
+  
+  {"id": "cg_bhilai_civic", "name": "Civic Centre, Bhilai", "district": "Durg", "lat": 21.1938, "lon": 81.3520, "waqi_feed": "bhilai", "type": "CAAQMS", "base_aqi": 112, "base_pm25": 72},
+  {"id": "cg_bhilai_sector3", "name": "Sector 3, Bhilai", "district": "Durg", "lat": 21.2045, "lon": 81.3678, "waqi_feed": "bhilai-s3", "type": "Manual", "base_aqi": 118, "base_pm25": 76},
+  {"id": "cg_bhilai_sector9", "name": "Sector 9, Bhilai", "district": "Durg", "lat": 21.2189, "lon": 81.3456, "waqi_feed": "bhilai-s9", "type": "Manual", "base_aqi": 125, "base_pm25": 82},
+  {"id": "cg_durg_urla", "name": "Urla Industrial, Durg", "district": "Durg", "lat": 21.1869, "lon": 81.5012, "waqi_feed": "durg", "type": "CAAQMS", "base_aqi": 135, "base_pm25": 85},
+  
+  {"id": "cg_korba_balco", "name": "BALCO, Korba", "district": "Korba", "lat": 22.3564, "lon": 82.7501, "waqi_feed": "korba", "type": "CAAQMS", "base_aqi": 165, "base_pm25": 105},
+  {"id": "cg_korba_ntpc", "name": "NTPC Thermal Plant, Korba", "district": "Korba", "lat": 22.3831, "lon": 82.7234, "waqi_feed": "korba-ntpc", "type": "CAAQMS", "base_aqi": 172, "base_pm25": 112},
+  {"id": "cg_korba_city", "name": "Korba City Centre", "district": "Korba", "lat": 22.3467, "lon": 82.7089, "waqi_feed": "korba-city", "type": "Manual", "base_aqi": 155, "base_pm25": 98},
+  {"id": "cg_korba_hasdeo", "name": "Hasdeo Area, Korba", "district": "Korba", "lat": 22.4125, "lon": 82.7156, "waqi_feed": "korba-hasdeo", "type": "Manual", "base_aqi": 148, "base_pm25": 92},
+  
+  {"id": "cg_bilaspur_city", "name": "City Centre, Bilaspur", "district": "Bilaspur", "lat": 22.0797, "lon": 82.1391, "waqi_feed": "bilaspur", "type": "CAAQMS", "base_aqi": 102, "base_pm25": 62},
+  {"id": "cg_bilaspur_supela", "name": "Supela, Bilaspur", "district": "Bilaspur", "lat": 22.0934, "lon": 82.1567, "waqi_feed": "bilaspur-supela", "type": "Manual", "base_aqi": 115, "base_pm25": 75},
+  {"id": "cg_bilaspur_khutaghat", "name": "Khutaghat, Bilaspur", "district": "Bilaspur", "lat": 22.1034, "lon": 82.1245, "waqi_feed": "bilaspur-khutaghat", "type": "Manual", "base_aqi": 95, "base_pm25": 58},
+  
+  {"id": "cg_raigarh_city", "name": "City Centre, Raigarh", "district": "Raigarh", "lat": 21.8971, "lon": 83.3956, "waqi_feed": "raigarh", "type": "CAAQMS", "base_aqi": 128, "base_pm25": 81},
+  {"id": "cg_raigarh_industrial", "name": "Industrial Area, Raigarh", "district": "Raigarh", "lat": 21.8845, "lon": 83.4123, "waqi_feed": "raigarh-ind", "type": "Manual", "base_aqi": 145, "base_pm25": 95},
+  
+  {"id": "cg_jagdalpur", "name": "Jagdalpur, Bastar", "district": "Bastar", "lat": 19.0697, "lon": 82.0186, "waqi_feed": "jagdalpur", "type": "Manual", "base_aqi": 68, "base_pm25": 38},
+  {"id": "cg_jagdalpur_tmd", "name": "TMD Area, Jagdalpur", "district": "Bastar", "lat": 19.0534, "lon": 82.0234, "waqi_feed": "jagdalpur-tmd", "type": "Manual", "base_aqi": 75, "base_pm25": 45},
+  
+  {"id": "cg_ambikapur", "name": "Ambikapur, Surguja", "district": "Surguja", "lat": 23.1218, "lon": 83.1957, "waqi_feed": "ambikapur", "type": "Manual", "base_aqi": 92, "base_pm25": 52},
+  {"id": "cg_ambikapur_coal", "name": "Coal Mining Area, Surguja", "district": "Surguja", "lat": 23.1456, "lon": 83.2123, "waqi_feed": "ambikapur-coal", "type": "Manual", "base_aqi": 138, "base_pm25": 87},
+  
+  {"id": "cg_rajnandgaon", "name": "Rajnandgaon City", "district": "Rajnandgaon", "lat": 21.0972, "lon": 81.0320, "waqi_feed": "rajnandgaon", "type": "Manual", "base_aqi": 88, "base_pm25": 50},
+  {"id": "cg_rajnandgaon_industrial", "name": "Industrial Zone, Rajnandgaon", "district": "Rajnandgaon", "lat": 21.1145, "lon": 81.0567, "waqi_feed": "rajnandgaon-ind", "type": "Manual", "base_aqi": 132, "base_pm25": 84},
+  
+  {"id": "cg_mahasamund", "name": "Mahasamund City", "district": "Mahasamund", "lat": 21.1054, "lon": 82.0967, "waqi_feed": "mahasamund", "type": "Manual", "base_aqi": 82, "base_pm25": 46},
+  {"id": "cg_dhamtari", "name": "Dhamtari City", "district": "Dhamtari", "lat": 20.7088, "lon": 81.5491, "waqi_feed": "dhamtari", "type": "Manual", "base_aqi": 76, "base_pm25": 42},
+  {"id": "cg_kanker", "name": "Kanker Town", "district": "Kanker", "lat": 20.2720, "lon": 81.4936, "waqi_feed": "kanker", "type": "Manual", "base_aqi": 70, "base_pm25": 38},
+  
+  {"id": "cg_janjgir", "name": "Janjgir-Champa City", "district": "Janjgir-Champa", "lat": 22.0812, "lon": 82.5634, "waqi_feed": "janjgir", "type": "Manual", "base_aqi": 105, "base_pm25": 65},
+  {"id": "cg_manendragarh", "name": "Manendragarh, Dantewada", "district": "Dantewada", "lat": 18.8945, "lon": 81.3267, "waqi_feed": "dantewada", "type": "Manual", "base_aqi": 62, "base_pm25": 35},
+  {"id": "cg_bijapur_city", "name": "Bijapur City", "district": "Bijapur", "lat": 18.8134, "lon": 80.8956, "waqi_feed": "bijapur", "type": "Manual", "base_aqi": 65, "base_pm25": 36},
+  {"id": "cg_raipur_devendra", "name": "Devendra Nagar, Raipur", "district": "Raipur", "lat": 21.2589, "lon": 81.6534, "waqi_feed": "raipur-devi", "type": "Manual", "base_aqi": 92, "base_pm25": 54},
+  {"id": "cg_raipur_mohan", "name": "Mohan Garden, Raipur", "district": "Raipur", "lat": 21.2267, "lon": 81.5890, "waqi_feed": "raipur-mohan", "type": "Manual", "base_aqi": 88, "base_pm25": 50},
+  {"id": "cg_durg_smpm", "name": "SMPM Nagar, Durg", "district": "Durg", "lat": 21.1234, "lon": 81.2890, "waqi_feed": "durg-smpm", "type": "Manual", "base_aqi": 126, "base_pm25": 80},
+  {"id": "cg_korba_chhindwara", "name": "Chhindwara, Korba", "district": "Korba", "lat": 22.3234, "lon": 82.8134, "waqi_feed": "korba-chind", "type": "Manual", "base_aqi": 158, "base_pm25": 100},
+  {"id": "cg_bilaspur_naya", "name": "Naya Raipur, Bilaspur", "district": "Bilaspur", "lat": 22.0567, "lon": 82.1678, "waqi_feed": "bilaspur-naya", "type": "Manual", "base_aqi": 108, "base_pm25": 66},
+  {"id": "cg_raigarh_manendragarh", "name": "Manendragarh, Raigarh", "district": "Raigarh", "lat": 21.9234, "lon": 83.5012, "waqi_feed": "raigarh-man", "type": "Manual", "base_aqi": 142, "base_pm25": 90},
+  {"id": "cg_mungeli_city", "name": "Mungeli City", "district": "Mungeli", "lat": 22.1867, "lon": 81.9283, "waqi_feed": "mungeli", "type": "Manual", "base_aqi": 85, "base_pm25": 48},
+  {"id": "cg_bemetara_city", "name": "Bemetara City", "district": "Bemetara", "lat": 21.8234, "lon": 81.1567, "waqi_feed": "bemetara", "type": "Manual", "base_aqi": 78, "base_pm25": 44},
+  {"id": "cg_narayanpur_city", "name": "Narayanpur Town", "district": "Narayanpur", "lat": 20.1856, "lon": 81.3456, "waqi_feed": "narayanpur", "type": "Manual", "base_aqi": 72, "base_pm25": 40}
+]

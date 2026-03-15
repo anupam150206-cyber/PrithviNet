@@ -1,0 +1,132 @@
+# Project Architecture Summary
+
+## Overview
+PrithviNet is an AI-powered environmental monitoring system designed to simulate and predict multi-pollutant scenarios (air, water, noise) for the state of Chhattisgarh (CG). The project consists of a Python-based backend, a React-based frontend, and a structured data layer for simulations and predictions.
+
+---
+
+## Project Structure
+
+### 1. Backend
+- **Framework**: FastAPI
+- **Language**: Python 3.11
+- **Key Features**:
+  - Multi-pollutant simulators (air, water, noise)
+  - Machine learning models for anomaly detection and forecasting
+  - RESTful API endpoints for frontend integration
+  - WebSocket support for near-real-time updates
+- **Directory**: `backend/`
+- **Important Files**:
+  - `app.py`: Main FastAPI application
+  - `ai_anomaly.py`: Anomaly detection logic
+  - `ai_forecast.py`: Forecasting models
+  - `data_fetcher.py`: Data retrieval and caching
+  - `requirements.txt`: Python dependencies
+
+### 2. Frontend
+#### Legacy Frontend
+- **Framework**: Vanilla HTML/CSS/JS
+- **Directory**: `frontend/`
+- **Purpose**: Initial prototype, now deprecated
+
+#### Current Frontend
+- **Framework**: React 18.3+
+- **Build Tool**: Vite
+- **Styling**: TailwindCSS
+- **Key Features**:
+  - EnhancedCopilotChat: Gemini-style chat with AQI predictions
+  - EnhancedMap: Interactive map with 12+ layers
+  - EnhancedCitizenReports: Location picker + whistleblower form
+  - HomeOverview: Dashboard with 7+ charts
+- **Directory**: `frontend-react/`
+- **Important Files**:
+  - `src/App.jsx`: Main routing and state management
+  - `src/index.css`: Global styling
+  - `src/EnhancedCopilotChat.jsx`: Prediction display logic
+  - `src/EnhancedMap.jsx`: Layer management and interactive map
+
+### 3. Data Layer
+- **Directory**: `data/`
+- **Purpose**: Stores static and dynamic data for simulations
+- **Key Files**:
+  - `cg_air_stations.json`: Air quality monitoring stations
+  - `cg_pollution_limits.json`: Pollution thresholds
+  - `cg_water_stations.json`: Water quality monitoring stations
+
+### 4. Logs
+- **Directory**: `logs/`
+- **Purpose**: Stores failure logs for debugging
+- **Example Files**:
+  - `cpcb_failure_20260314_022936_attempt1.json`
+
+### 5. Satellite Data
+- **Directory**: `satellite_data/`
+- **Purpose**: Stores satellite imagery data
+- **Example Files**:
+  - `MOD04_L2.A2026032.0350.061.2026033235600.hdf`
+
+### 6. Scripts
+- **Directory**: `scripts/`
+- **Purpose**: Utility scripts for data seeding and preprocessing
+- **Key Files**:
+  - `seed_demo.py`: Seeds demo data
+
+---
+
+## Technology Stack
+
+### Backend
+- **Framework**: FastAPI
+- **Language**: Python 3.11
+- **Dependencies**: Listed in `requirements.txt`
+- **Server**: Uvicorn
+
+### Frontend
+- **Framework**: React 18.3+
+- **Build Tool**: Vite
+- **Styling**: TailwindCSS
+- **Libraries**:
+  - `lucide-react`: Icons
+  - `react-leaflet`: Maps
+  - `recharts`: Charts
+
+### Data
+- **Formats**: CSV, JSON, GeoJSON
+- **Sources**: Static files and live simulations
+
+---
+
+## Deployment
+- **Frontend**: Vite dev server on port 5173
+- **Backend**: Uvicorn server on port 8000
+- **Environment**: Virtual environment for Python dependencies
+
+---
+
+## Key Features
+1. **Multi-Pollutant Simulators**:
+   - Simulates air, water, and noise pollution scenarios
+   - Predicts AQI and other metrics
+2. **Interactive Frontend**:
+   - Real-time updates via WebSocket
+   - Interactive maps and dashboards
+3. **Data-Driven Insights**:
+   - Uses machine learning for anomaly detection and forecasting
+   - Provides actionable insights for environmental monitoring
+
+---
+
+## Known Limitations
+- No persistent storage (React state only)
+- No authentication system
+- Map zoom dependent on browser performance
+- Real-time data stream not implemented
+
+---
+
+## Future Enhancements
+- Add chart date filtering
+- Implement PDF export
+- Add dark/light mode toggle
+- Real-time WebSocket updates
+- Advanced analytics dashboard

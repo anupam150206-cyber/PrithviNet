@@ -1,0 +1,50 @@
+{
+  "air_limits": {
+    "source": "CPCB NAAQS (National Ambient Air Quality Standards) – as per air_pollution_limit.csv",
+    "unit": "µg/m³ unless noted",
+    "pollutants": [
+      {"name": "PM2.5", "annual_limit": 40, "daily_24h_limit": 60, "one_hour_limit": null, "eight_hour_limit": null, "unit": "µg/m³"},
+      {"name": "PM10",  "annual_limit": 60, "daily_24h_limit": 100, "one_hour_limit": null, "eight_hour_limit": null, "unit": "µg/m³"},
+      {"name": "NO2",   "annual_limit": 40, "daily_24h_limit": 80,  "one_hour_limit": null, "eight_hour_limit": null, "unit": "µg/m³"},
+      {"name": "SO2",   "annual_limit": 50, "daily_24h_limit": 80,  "one_hour_limit": null, "eight_hour_limit": null, "unit": "µg/m³"},
+      {"name": "CO",    "annual_limit": null, "daily_24h_limit": null, "one_hour_limit": 4,  "eight_hour_limit": 2, "unit": "mg/m³"},
+      {"name": "O3",    "annual_limit": null, "daily_24h_limit": null, "one_hour_limit": 180,"eight_hour_limit": 100, "unit": "µg/m³"},
+      {"name": "NH3",   "annual_limit": 100, "daily_24h_limit": 400, "one_hour_limit": null,"eight_hour_limit": null, "unit": "µg/m³"},
+      {"name": "Pb",    "annual_limit": 0.5, "daily_24h_limit": 1.0, "one_hour_limit": null,"eight_hour_limit": null, "unit": "µg/m³"}
+    ]
+  },
+  "noise_limits": {
+    "source": "CPCB Noise Pollution Rules 2000 – cpcb_noise_2026-03-13.json + noise 1.csv + noise 2.csv",
+    "unit": "dB(A)",
+    "zones": [
+      {"zone": "Industrial",  "day_limit": 75, "night_limit": 70, "day_hours": "06:00-21:00", "night_hours": "21:00-06:00"},
+      {"zone": "Commercial",  "day_limit": 65, "night_limit": 55, "day_hours": "06:00-21:00", "night_hours": "21:00-06:00"},
+      {"zone": "Residential", "day_limit": 55, "night_limit": 45, "day_hours": "06:00-21:00", "night_hours": "21:00-06:00"},
+      {"zone": "Silent",      "day_limit": 50, "night_limit": 40, "day_hours": "06:00-21:00", "night_hours": "21:00-06:00"}
+    ],
+    "observed_readings": [
+      {"site": "Telebandha Chowk",      "zone": "Commercial",  "max_working_dba": 77.88, "min_nonworking_dba": 76.65, "peak_hour": "05-06PM", "limit": 65, "violated": true},
+      {"site": "Jaistambh Chowk",       "zone": "Commercial",  "max_working_dba": 76.74, "min_nonworking_dba": 78.25, "peak_hour": "11-12AM", "limit": 65, "violated": true},
+      {"site": "Gole Bazar",            "zone": "Commercial",  "max_working_dba": 74.36, "min_nonworking_dba": 74.65, "peak_hour": "06-07PM", "limit": 65, "violated": true},
+      {"site": "Pandri Market",         "zone": "Commercial",  "max_working_dba": 75.29, "min_nonworking_dba": 70.69, "peak_hour": "06-07PM", "limit": 65, "violated": true},
+      {"site": "Kalibadi School",       "zone": "Silent",      "max_working_dba": 63.32, "min_nonworking_dba": 60.72, "peak_hour": "02-03PM", "limit": 50, "violated": true},
+      {"site": "District Court",        "zone": "Silent",      "max_working_dba": 65.82, "min_nonworking_dba": 64.21, "peak_hour": "05-06PM", "limit": 50, "violated": true},
+      {"site": "B.R. Ambedkar Hospital","zone": "Silent",      "max_working_dba": 68.33, "min_nonworking_dba": 64.39, "peak_hour": "10-11AM", "limit": 50, "violated": true},
+      {"site": "Avanti Vihar",          "zone": "Residential", "max_working_dba": 59.25, "min_nonworking_dba": 56.65, "peak_hour": "05-06PM", "limit": 55, "violated": true},
+      {"site": "Samta Colony",          "zone": "Residential", "max_working_dba": 58.26, "min_nonworking_dba": 57.36, "peak_hour": "04-05PM", "limit": 55, "violated": true},
+      {"site": "Purani Basti",          "zone": "Residential", "max_working_dba": 61.34, "min_nonworking_dba": 62.68, "peak_hour": "05-06PM", "limit": 55, "violated": true},
+      {"site": "Siltara Area 1",        "zone": "Industrial",  "max_working_dba": 78.19, "min_nonworking_dba": 76.78, "peak_hour": "10-11AM", "limit": 75, "violated": true},
+      {"site": "Siltara Area 2",        "zone": "Industrial",  "max_working_dba": 77.78, "min_nonworking_dba": 75.55, "peak_hour": "05-06PM", "limit": 75, "violated": true}
+    ]
+  },
+  "water_limits": {
+    "source": "CPCB Designated Best Use Classification",
+    "class_use": {
+      "A": {"use": "Drinking without treatment", "DO_min": 6, "BOD_max": 2,  "pH": "6.5-8.5", "coliform_max": 50},
+      "B": {"use": "Outdoor bathing",            "DO_min": 5, "BOD_max": 3,  "pH": "6.5-8.5", "coliform_max": 500},
+      "C": {"use": "Drinking after treatment",   "DO_min": 4, "BOD_max": 3,  "pH": "6-9",     "coliform_max": 5000},
+      "D": {"use": "Wildlife / fisheries",       "DO_min": 4, "BOD_max": 6,  "pH": "6.5-8.5", "coliform_max": null},
+      "E": {"use": "Irrigation / industry",      "DO_min": null,"BOD_max": null,"pH": "6-8.5", "coliform_max": null}
+    }
+  }
+}

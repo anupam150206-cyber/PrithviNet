@@ -1,0 +1,9 @@
+pollutant,annual_limit,daily_limit,one_hour_limit,eight_hour_limit,unit
+PM2.5,40,60,,,"µg/m3"
+PM10,60,100,,,"µg/m3"
+NO2,40,80,,,"µg/m3"
+SO2,50,80,,,"µg/m3"
+CO,,,4,2,"mg/m3"
+O3,,,180,100,"µg/m3"
+NH3,100,400,,,"µg/m3"
+Pb,0.5,1,,,"µg/m3"
